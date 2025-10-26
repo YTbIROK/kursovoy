@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Планировщик карьерного роста</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Подключаем Chart.js для графиков -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Подключаем шрифт Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- === Шапка сайта === -->
+    <header class="header">
+        <nav class="nav container">
+            <!-- Логотип/Название -->
+            <div class="logo">
+                Карьерный<span class="logo-light">План</span>
+            </div>
+            
+            <!-- Навигация по секциям -->
+            <div class="nav-links">
+                <a href="#goals" class="nav-link">Цели</a>
+                <a href="#skills" class="nav-link">Навыки</a>
+                <a href="#resume" class="nav-link">Резюме</a>
+                <a href="#progress" class="nav-link">Прогресс</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- === Основной контент === -->
+    <main class="main container">
+        <!-- === Секция 1: Цели по ступеням === -->
+        <section id="goals" class="section">
+            <div class="section-header">
+                <h2 class="section-title">Карьерные цели</h2>
+                <button id="add-goal-btn" class="btn btn-primary">
+                    + Добавить цель
+                </button>
+            </div>
+
+            <!-- Форма добавления цели (скрыта) -->
+            <form id="add-goal-form" class="form hidden">
+                <h3 class="form-title">Новая цель</h3>
+                <input type="hidden" id="goal-edit-id"> <!-- Поле для ID редактируемой цели -->
+                <div class="form-group">
+                    <label for="goal-title" class="form-label">Название цели</label>
+                    <input type="text" id="goal-title" class="form-input" placeholder="Например, 'Стать Senior-разработчиком'">
+                </div>
+                <div class="form-group">
+                    <label for="goal-date" class="form-label">Срок выполнения</label>
+                    <input type="date" id="goal-date" class="form-input">
+                </div>
+                <button type="submit" class="btn btn-success">Сохранить</button>
+                <button type="button" id="cancel-goal-btn" class="btn btn-text">Отмена</button>
+            </form>
+
+            <!-- Список целей -->
+            <div id="goals-list" class="goals-list">
+                <!-- Пример цели 1 -->
+                <div class="goal-item goal-completed" data-goal-id="1">
+                    <div class="goal-content">
+                        <h4 class="goal-title" data-key="title">Junior-разработчик</h4>
+                        <p class="goal-date" data-key="date-text">Цель достигнута: 01.01.2024</p>
+                        <span class="hidden" data-key="date-value">2024-01-01</span>
+                        <span class="hidden" data-key="status">completed</span>
+                    </div>
+                    <div class="goal-actions">
+                        <span class="goal-status">✓ Выполнено</span>
+                        <button class="goal-action goal-toggle-btn">Вернуть</button>
+                        <button class="goal-action goal-delete-btn">Удалить</button>
+                    </div>
+                </div>
+                <!-- Пример цели 2 -->
+                <div class="goal-item" data-goal-id="2">
+                    <div class="goal-content">
+                        <h4 class="goal-title" data-key="title">Middle-разработчик</h4>
+                        <p class="goal-date" data-key="date-text">Срок: 31.12.2025</p>
+                        <span class="hidden" data-key="date-value">2025-12-31</span>
+                        <span class="hidden" data-key="status">pending</span>
+                    </div>
+                    <div class="goal-actions">
+                        <button class="goal-action goal-toggle-btn">✓ Выполнить</button>
+                        <button class="goal-action goal-edit-btn">Изменить</button>
+                        <button class="goal-action goal-delete-btn">Удалить</button>
+                    </div>
+                </div>
+                <!-- Новые цели будут добавляться сюда -->
+            </div>
+        </section>
+
+        <!-- === Секция 2: Навыки и Сертификаты === -->
+        <section id="skills" class="section">
+            <div class="section-header">
+                <h2 class="section-title">Навыки и Сертификаты</h2>
+                <button id="add-skill-btn" class="btn btn-primary">
+                    + Добавить навык
+                </button>
+            </div>
+            
+            <!-- Форма добавления навыка (скрыта) -->
+            <form id="add-skill-form" class="form hidden">
+                <h3 class="form-title">Новый навык</h3>
+                <input type="hidden" id="skill-edit-id"> <!-- Поле для ID редактируемого навыка -->
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="skill-name" class="form-label">Название</label>
+                        <input type="text" id="skill-name" class="form-input" placeholder="JavaScript">
+                    </div>
+                    <div class="form-group">
+                        <label for="skill-level" class="form-label">Уровень</label>
+                        <select id="skill-level" class="form-input">
+                            <option value="20">Новичок</option>
+                            <option value="40">Изучаю</option>
+                            <option value="60">Уверенно</option>
+                            <option value="80">Продвинутый</option>
+                            <option value="100">Эксперт</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="skill-cert" class="form-label">Сертификат (URL)</label>
+                        <input type="text" id="skill-cert" class="form-input" placeholder="https://... (необязательно)">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-success">Сохранить</button>
+                    <button type="button" id="cancel-skill-btn" class="btn btn-text">Отмена</button>
+                </div>
+            </form>
+
+            <!-- Список навыков -->
+            <div id="skills-list" class="skills-grid">
+                <!-- Пример навыка 1 -->
+                <div class="skill-item" data-skill-id="1" data-name="HTML & CSS" data-level="80" data-cert="https://example.com/html_cert">
+                    <div class="skill-header">
+                        <h4 class="skill-name">HTML & CSS</h4>
+                        <div class="skill-level-info">
+                            <span class="skill-level-text skill-level-advanced">Продвинутый (80%)</span>
+                            <a href="https://example.com/html_cert" target="_blank" class="cert-link" title="Посмотреть сертификат">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill skill-level-advanced-bg" style="width: 80%"></div>
+                    </div>
+                    <div class="skill-actions">
+                        <button class="skill-action skill-edit-btn">Изменить</button>
+                        <button class="skill-action skill-delete-btn">Удалить</button>
+                    </div>
+                </div>
+                <!-- Пример навыка 2 -->
+                <div class="skill-item" data-skill-id="2" data-name="JavaScript" data-level="60" data-cert="">
+                    <div class="skill-header">
+                        <h4 class="skill-name">JavaScript</h4>
+                        <div class="skill-level-info">
+                            <span class="skill-level-text skill-level-confident">Уверенно (60%)</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill skill-level-confident-bg" style="width: 60%"></div>
+                    </div>
+                    <div class="skill-actions">
+                        <button class="skill-action skill-edit-btn">Изменить</button>
+                        <button class="skill-action skill-delete-btn">Удалить</button>
+                    </div>
+                </div>
+                <!-- Пример навыка 3 -->
+                <div class="skill-item" data-skill-id="3" data-name="React" data-level="40" data-cert="">
+                    <div class="skill-header">
+                        <h4 class="skill-name">React</h4>
+                        <div class="skill-level-info">
+                            <span class="skill-level-text skill-level-learning">Изучаю (40%)</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill skill-level-learning-bg" style="width: 40%"></div>
+                    </div>
+                    <div class="skill-actions">
+                        <button class="skill-action skill-edit-btn">Изменить</button>
+                        <button class="skill-action skill-delete-btn">Удалить</button>
+                    </div>
+                </div>
+                <!-- Новые навыки будут добавляться сюда -->
+            </div>
+        </section>
+
+        <!-- === Секция 3: Конструктор резюме === -->
+        <section id="resume" class="section">
+            <h2 class="section-title">Конструктор резюме</h2>
+            <div class="resume-grid">
+                <!-- Форма редактирования -->
+                <div class="resume-form-container">
+                    <form id="main-resume-form">
+                        <h3 class="form-title">Основные данные</h3>
+                        <div class="form-fields">
+                            <div class="form-group">
+                                <label for="resume-name" class="form-label">ФИО</label>
+                                <input type="text" id="resume-name" class="form-input" value="[Имя Пользователя]">
+                            </div>
+                            <div class="form-group">
+                                <label for="resume-title" class="form-label">Желаемая должность</label>
+                                <input type="text" id="resume-title" class="form-input" value="Middle-разработчик">
+                            </div>
+                            <div class="form-group">
+                                <label for="resume-contact" class="form-label">Контакты (Email)</label>
+                                <input type="email" id="resume-contact" class="form-input" value="user@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="resume-summary" class="form-label">О себе</label>
+                                <textarea id="resume-summary" rows="4" class="form-textarea">Мотивированный разработчик с опытом...</textarea>
+                            </div>
+                        </div>
+                        
+                        <h3 class="form-title">Опыт работы</h3>
+                        <div id="experience-list" class="experience-list">
+                            <!-- Пример опыта -->
+                            <div class="experience-item">
+                                <p class="experience-position">Junior-разработчик, OOO "Технологии"</p>
+                                <p class="experience-dates">2023 - 2024</p>
+                            </div>
+                        </div>
+                        <button type="button" id="add-experience-btn" class="btn btn-text">+ Добавить опыт</button>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-success">Сохранить</button>
+                            <button type="button" class="btn btn-primary">Скачать PDF</button>
+                        </div>
+                    </form>
+
+                    <!-- Форма добавления опыта -->
+                    <form id="add-experience-form" class="form hidden">
+                        <h3 class="form-title">Новый опыт работы</h3>
+                        <div class="form-fields">
+                            <div class="form-group">
+                                <label for="exp-title" class="form-label">Должность</label>
+                                <input type="text" id="exp-title" class="form-input" placeholder="Например, 'Web-разработчик'">
+                            </div>
+                            <div class="form-group">
+                                <label for="exp-company" class="form-label">Компания</label>
+                                <input type="text" id="exp-company" class="form-input" placeholder="Название компании">
+                            </div>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="exp-start-date" class="form-label">Дата начала</label>
+                                    <input type="date" id="exp-start-date" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label for="exp-end-date" class="form-label">Дата окончания</label>
+                                    <input type="date" id="exp-end-date" class="form-input">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-success">Сохранить</button>
+                            <button type="button" id="cancel-experience-btn" class="btn btn-text">Отмена</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Превью резюме -->
+                <div class="resume-preview">
+                    <h3 class="resume-preview-name">[Имя Пользователя]</h3>
+                    <p class="resume-preview-position">Middle-разработчик</p>
+                    <p class="resume-preview-contact">user@example.com</p>
+
+                    <h4 class="resume-section-title">О себе</h4>
+                    <p class="resume-preview-text">Мотивированный разработчик с опытом...</p>
+
+                    <h4 class="resume-section-title">Опыт работы</h4>
+                    <div class="resume-experience">
+                        <p class="resume-experience-position">Junior-разработчик, OOO "Технологии"</p>
+                        <p class="resume-experience-dates">2023 - 2024</p>
+                    </div>
+                    
+                    <h4 class="resume-section-title">Ключевые навыки</h4>
+                    <ul class="resume-skills">
+                        <li>HTML & CSS</li>
+                        <li>JavaScript</li>
+                        <li>React</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- === Секция 4: Графики прогресса === -->
+        <section id="progress" class="section">
+            <h2 class="section-title">График прогресса</h2>
+            <p class="section-description">Визуализация освоения навыков за последние 6 месяцев.</p>
+            <div class="chart-container">
+                <canvas id="progressChart"></canvas>
+            </div>
+        </section>
+    </main>
+
+    <!-- === Подвал сайта === -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <p>&copy; 2025 КарьерныйПлан. Все права защищены.</p>
+            <p class="footer-subtext">Создано, чтобы помочь вам расти.</p>
+        </div>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>
